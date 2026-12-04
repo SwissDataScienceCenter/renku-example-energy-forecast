@@ -14,10 +14,10 @@ This repo will walk you through setting up a **project in Renku**, working in an
 
 ## Step 1: Set up your Renku project
 
-1. Fork this code repository `https://github.com/SwissDataCenter/renku-example-energy-forecast`.
+1. Fork this code repository to `https://github.com/<your-username>/renku-example-energy-forecast`.
 2. Create a new project in [Renku](https://renkulab.io), set it to **public** (required later for the app!), and add the following elements to your Renku project:
    - **Data connector with input data**: In the data section, click the plus button, paste the following data identifier, and click 'Link': `renku-team/energy-consumption-forecast/energy-input-data`.
-   - **Code repository**: Connect your fork of this repo. In the code section, click the plus button and paste this repo's clone url: `https://github.com/SwissDataScienceCenter/renku-example-energy-forecast.git` 
+   - **Code repository**: Connect your fork of this repo. In the code section, click the plus button and paste this repo's clone url: `https://github.com/<your-username>/renku-example-energy-forecast.git` 
    - **Storage for job results (Optional)**: Choose either option from *Where to keep job results* below. If you don't choose one of those options, the job will not simply save its results, which is not realistic but is ok for the purposes of this exercise.
    - **Session launcher**: In the Launchers section, click the plus button, click 'Session Launcher' and choose *Create from code*. Choose the interface of your choice and finish creating the launcher. This will create a session environment using the requirements defined in the code repository. [Learn more](https://docs.renkulab.io/en/latest/docs/users/compute/environment/guides/create-environment-with-custom-packages-installed/)
 3. Once you create the launcher, the environment will start building. The first build takes a few minutes. You can do Step 5 - set up the CLI - while it builds. You can launch the session once the image builds and take a look at the code and data interactively. 
@@ -170,15 +170,14 @@ The `rnk` CLI lets you start and follow jobs (and sessions) from your terminal. 
 > Full reference: [Renku CLI](https://docs.renkulab.io/en/latest/docs/users/cli/cli-reference/).
 
 
-## Run locally
+## Work locally
 
-If you would like to try how to configure and run this script locally, you can clone this repo, download the `consumption.csv` file, modify the code accordingly and run the following commands.
+If you prefer your own editor over the browser, you can connect your local VS Code
+to a running Renku session through a VS Code tunnel or simply create a SSH session launcher. The code still runs in the session on RenkuLab, with its compute and data, but you edit and run it from your own machine.
 
-```bash
-pip install -r requirements.txt
-python train.py --horizon 7
-streamlit run src/app.py --server.port 8000
-```
+- [Connect to a Renku session from your local VS Code](https://docs.renkulab.io/en/latest/docs/users/compute/session/guides/connect-to-renku-session-from-your-local-vscode/)
+
+
 
 ## Data
 
@@ -187,5 +186,5 @@ streamlit run src/app.py --server.port 8000
 ## Docs
 
 - [Renku Jobs](https://docs.renkulab.io/en/latest/docs/users/compute/job/)
-- [Renku Apps](https://docs.renkulab.io/en/latest/docs/users/compute/app/) · [Publish an app](https://docs.renkulab.io/en/latest/docs/users/compute/app/guides/host-app)
-- [Renku CLI](https://docs.renkulab.io/en/latest/docs/users/cli/cli-reference/) · [renku-cli on GitHub](https://github.com/SwissDataScienceCenter/renku-cli)
+- [Renku Apps](https://docs.renkulab.io/en/latest/docs/users/compute/app/) - [Publish an app](https://docs.renkulab.io/en/latest/docs/users/compute/app/guides/host-app)
+- [Renku CLI](https://docs.renkulab.io/en/latest/docs/users/cli/cli-reference/) - [renku-cli on GitHub](https://github.com/SwissDataScienceCenter/renku-cli)
